@@ -49,18 +49,18 @@ export default function Contact() {
   ]
 
   return (
-    <section className="min-h-screen py-16 sm:py-20 px-4 sm:px-6 lg:px-8" id="contact" ref={ref}>
+    <section className="min-h-screen px-4 py-16 sm:py-20 sm:px-6 lg:px-8" id="contact" ref={ref}>
       <div className="container mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12 sm:mb-16"
+          className="mb-12 text-center sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading text-white mb-3 sm:mb-4">
-            Let's Connect
+          <h2 className="mb-3 text-3xl text-white sm:text-4xl md:text-5xl lg:text-6xl font-heading sm:mb-4">
+            Let&apos;s Connect
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-white/70 font-body max-w-2xl mx-auto mb-6 sm:mb-8 px-4">
+          <p className="max-w-2xl px-4 mx-auto mb-6 text-base sm:text-lg lg:text-xl text-white/70 font-body sm:mb-8">
             Ready to build something from another universe?
           </p>
           <motion.div
@@ -75,7 +75,7 @@ export default function Contact() {
 
         <div className="max-w-5xl mx-auto">
           {/* Contact Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12">
+          <div className="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:mb-12">
             {contactInfo.map((info, index) => (
               <motion.a
                 key={index}
@@ -86,15 +86,15 @@ export default function Contact() {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: index * 0.1 + 0.3 }}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="glass rounded-xl sm:rounded-2xl p-4 sm:p-6 hover:bg-white/10 transition-all duration-300 group block"
+                className="block p-4 transition-all duration-300 glass rounded-xl sm:rounded-2xl sm:p-6 hover:bg-white/10 group"
               >
-                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4 group-hover:scale-110 transition-transform inline-block">
+                <div className="inline-block mb-3 text-3xl transition-transform sm:text-4xl sm:mb-4 group-hover:scale-110">
                   {info.icon}
                 </div>
                 <h4 className="text-base sm:text-lg font-body font-semibold text-cosmic-cyan mb-1.5 sm:mb-2">
                   {info.label}
                 </h4>
-                <p className="text-xs sm:text-sm lg:text-base text-white/80 font-body break-words">
+                <p className="text-xs break-words sm:text-sm lg:text-base text-white/80 font-body">
                   {info.value}
                 </p>
               </motion.a>
@@ -106,20 +106,20 @@ export default function Contact() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ delay: 0.6 }}
-            className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 text-center mb-8 sm:mb-12 cosmic-glow-hover"
+            className="p-6 mb-8 text-center glass rounded-2xl sm:rounded-3xl sm:p-8 lg:p-12 sm:mb-12 cosmic-glow-hover"
           >
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-heading text-white mb-4 sm:mb-6">
+            <h3 className="mb-4 text-2xl text-white sm:text-3xl lg:text-4xl font-heading sm:mb-6">
               Have a project in mind?
             </h3>
-            <p className="text-sm sm:text-base lg:text-lg text-white/70 font-body mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
-              I'm always excited to collaborate on new projects. Whether you need a complete 
+            <p className="max-w-2xl mx-auto mb-6 text-sm leading-relaxed sm:text-base lg:text-lg text-white/70 font-body sm:mb-8">
+              I&apos;m always excited to collaborate on new projects. Whether you need a complete 
               website, a stunning landing page, or just want to chat about web development, 
-              I'd love to hear from you.
+              I&apos;d love to hear from you.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+            <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
               <a
                 href="mailto:anamulkhan523@gmail.com"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-cosmic-cyan text-cosmic-black rounded-full font-body font-semibold hover:bg-cosmic-violet transition-all duration-300 cosmic-glow text-sm sm:text-base"
+                className="w-full px-6 py-3 text-sm font-semibold transition-all duration-300 rounded-full sm:w-auto sm:px-8 sm:py-4 bg-cosmic-cyan text-cosmic-black font-body hover:bg-cosmic-violet cosmic-glow sm:text-base"
               >
                 Send a Message
               </a>
@@ -127,7 +127,7 @@ export default function Contact() {
                 href="https://wa.me/8801938777269"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 glass rounded-full font-body font-semibold text-white hover:bg-white/10 transition-all duration-300 text-sm sm:text-base"
+                className="w-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 rounded-full sm:w-auto sm:px-8 sm:py-4 glass font-body hover:bg-white/10 sm:text-base"
               >
                 WhatsApp Me
               </a>
@@ -141,7 +141,7 @@ export default function Contact() {
             transition={{ delay: 0.8 }}
             className="text-center"
           >
-            <h4 className="text-lg sm:text-xl font-heading text-white mb-4 sm:mb-6">
+            <h4 className="mb-4 text-lg text-white sm:text-xl font-heading sm:mb-6">
               Find me on
             </h4>
             <div className="flex justify-center gap-3 sm:gap-4">
@@ -153,7 +153,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.2, rotate: 360 }}
                   transition={{ duration: 0.5 }}
-                  className="w-12 h-12 sm:w-14 sm:h-14 glass rounded-full flex items-center justify-center text-xl sm:text-2xl hover:bg-white/10 transition-colors"
+                  className="flex items-center justify-center w-12 h-12 text-xl transition-colors rounded-full sm:w-14 sm:h-14 glass sm:text-2xl hover:bg-white/10"
                   title={social.name}
                 >
                   {social.icon}
