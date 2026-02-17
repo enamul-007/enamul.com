@@ -37,26 +37,33 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
       >
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className={`glass rounded-full px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between transition-all duration-500 ${
-            isScrolled ? 'justify-center' : ''
+        <div className="container px-4 mx-auto sm:px-6">
+          {/* 
+            FIX: justify-between and justify-center were both present simultaneously.
+            Now using a clean conditional so only one applies at a time.
+          */}
+          <div className={`glass rounded-full px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center transition-all duration-500 ${
+            isScrolled ? 'justify-center' : 'justify-between'
           }`}>
-            {/* Logo/Name */}
-            <motion.div 
-              className="font-heading text-xl sm:text-2xl lg:text-3xl text-shadow-glow"
+
+            {/* Logo/Name — now clickable, scrolls to top */}
+            <motion.a
+              href="#"
+              aria-label="Go to top"
+              className="text-xl transition-opacity duration-300 cursor-pointer font-heading sm:text-2xl lg:text-3xl text-shadow-glow hover:opacity-80"
               layout
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, ease: 'easeInOut' }}
             >
               <span className="text-white">Enamul</span>
-              <span className="text-cosmic-cyan mx-1">•</span>
+              <span className="mx-1 text-cosmic-cyan">•</span>
               <span className="text-cosmic-cyan">dev</span>
-            </motion.div>
+            </motion.a>
 
-            {/* Desktop Menu Items */}
+            {/* Desktop Menu Items — hidden when scrolled */}
             <AnimatePresence>
               {!isScrolled && (
-                <motion.div 
-                  className="hidden md:flex items-center gap-6 lg:gap-8"
+                <motion.div
+                  className="items-center hidden gap-6 md:flex lg:gap-8"
                   initial={{ opacity: 1 }}
                   exit={{ opacity: 0, x: 50 }}
                   transition={{ duration: 0.3 }}
@@ -65,7 +72,7 @@ export default function Navbar() {
                     <motion.a
                       key={item.name}
                       href={item.href}
-                      className="font-body text-sm lg:text-base text-white/80 hover:text-cosmic-cyan transition-colors relative group whitespace-nowrap"
+                      className="relative text-sm transition-colors font-body lg:text-base text-white/80 hover:text-cosmic-cyan group whitespace-nowrap"
                       initial={{ opacity: 0, y: -20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 + 0.3 }}
@@ -78,30 +85,34 @@ export default function Navbar() {
               )}
             </AnimatePresence>
 
-            {/* Mobile menu button */}
-            {!isScrolled && (
-              <motion.button 
-                className="md:hidden text-white p-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label="Toggle menu"
-              >
-                <svg 
-                  className="w-6 h-6" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
+            {/* Mobile menu button — hidden when scrolled */}
+            <AnimatePresence>
+              {!isScrolled && (
+                <motion.button
+                  className="p-2 text-white md:hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ delay: 0.5 }}
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  aria-label="Toggle menu"
                 >
-                  {isMobileMenuOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                  )}
-                </svg>
-              </motion.button>
-            )}
+                  <svg
+                    className="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    {isMobileMenuOpen ? (
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    ) : (
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    )}
+                  </svg>
+                </motion.button>
+              )}
+            </AnimatePresence>
+
           </div>
         </div>
       </motion.nav>
@@ -110,19 +121,19 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && !isScrolled && (
           <motion.div
-            className="fixed top-20 sm:top-24 left-0 right-0 z-40 px-4 sm:px-6 md:hidden"
+            className="fixed left-0 right-0 z-40 px-4 top-20 sm:top-24 sm:px-6 md:hidden"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="glass rounded-2xl p-6 space-y-4">
+            <div className="p-6 space-y-4 glass rounded-2xl">
               {menuItems.map((item, index) => (
                 <motion.a
                   key={item.name}
                   href={item.href}
                   onClick={handleMenuClick}
-                  className="block font-body text-base text-white/80 hover:text-cosmic-cyan transition-colors py-2 border-b border-white/10 last:border-0"
+                  className="block py-2 text-base transition-colors border-b font-body text-white/80 hover:text-cosmic-cyan border-white/10 last:border-0"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
